@@ -10,3 +10,4 @@ C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\refint\WinPrivacyDebloat.Core.dll
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.pdb
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\ref\WinPrivacyDebloat.Core.dll
+C:\Users\Daniel\Desktop\winprivacydebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.sourcelink.json

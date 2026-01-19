@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("A safe, transparent, and reversible Windows 11 privacy management tool")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f55455ce4eba84a9fd63da7867c23f8ac3fa1d4a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Windows Privacy & Debloat Tool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WinPrivacyDebloat")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

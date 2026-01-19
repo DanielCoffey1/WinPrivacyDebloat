@@ -4,16 +4,16 @@
 winexe
 C#
 .cs
-C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.App\obj\Release\net8.0-windows\win-x64\
+C:\Users\Daniel\Desktop\winprivacydebloat\src\WinPrivacyDebloat.App\obj\Release\net8.0-windows\win-x64\
 WinPrivacyDebloat.App
 none
 false
 TRACE;RELEASE;NET;NET8_0;NETCOREAPP
-C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.App\App.xaml
+C:\Users\Daniel\Desktop\winprivacydebloat\src\WinPrivacyDebloat.App\App.xaml
 1-1644662438
 
 6423009000
-201457923803
+201-2134811115
 Views\MainWindow.xaml;
 
 False

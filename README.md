@@ -4,7 +4,8 @@ A safe, transparent, and reversible Windows 11 privacy management tool designed 
 
 ## Features
 
-- **Privacy Controls**: Disable Windows Copilot, reduce telemetry, manage advertising ID
+- **Comprehensive Copilot Removal**: Completely disable Windows Copilot from the system, taskbar, and all integrated apps (Notepad, Paint, Photos, Edge) with reinstallation prevention
+- **Privacy Controls**: Reduce telemetry, manage advertising ID, disable activity tracking
 - **Consumer Feature Management**: Disable tips, suggestions, and promotional content
 - **Cloud Feature Control**: Manage OneDrive prompts, cloud search, and activity history
 - **Full Backup System**: Automatic System Restore Points and registry backups
@@ -83,8 +84,35 @@ dotnet test
 ### Copilot
 | Tweak | Risk | Description |
 |-------|------|-------------|
-| Disable Windows Copilot | Low | Disables Copilot using official TurnOffWindowsCopilot policy |
+| Disable Windows Copilot | Low | Comprehensive Copilot removal from Windows and all integrated apps (see details below) |
 | Disable Windows Recall | Low | Disables Recall on Copilot+ PCs |
+
+#### Comprehensive Copilot Removal Details
+
+The **Disable Windows Copilot** tweak applies 13 registry modifications to completely remove Copilot:
+
+**System-Level:**
+| Registry Path | Value | Purpose |
+|---------------|-------|---------|
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot\TurnOffWindowsCopilot` | 1 | Group Policy to disable Copilot |
+| `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot\TurnOffWindowsCopilot` | 1 | User-level policy to disable Copilot |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton` | 0 | Hide Copilot button from taskbar |
+| `HKCU\Software\Microsoft\Windows\Shell\Copilot\BingChat\IsUserEligible` | 0 | Disable shell integration |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI\AllowCopilot` | 0 | WindowsAI policy block |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent\DisableCloudOptimizedContent` | 1 | Prevent reinstallation via Windows Update |
+
+**App-Specific:**
+| App | Registry Path | Purpose |
+|-----|---------------|---------|
+| **Paint** | `HKLM\SOFTWARE\Policies\Microsoft\Paint\DisableCocreator` = 1 | Disable Cocreator AI feature |
+| **Notepad** | `HKLM\SOFTWARE\Policies\Microsoft\Notepad\DisableCopilot` = 1 | Disable Copilot via policy |
+| **Notepad** | `HKCU\Software\Microsoft\Notepad\EnableCopilot` = 0 | Disable Copilot user setting |
+| **Photos** | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Photos\DisableAIFeatures` = 1 | Disable AI/Copilot features |
+| **Edge** | `HKLM\SOFTWARE\Policies\Microsoft\Edge\HubsSidebarEnabled` = 0 | Disable Copilot sidebar |
+| **Edge** | `HKLM\SOFTWARE\Policies\Microsoft\Edge\CopilotCDPPageContext` = 0 | Block page content access |
+| **Edge** | `HKLM\SOFTWARE\Policies\Microsoft\Edge\DiscoverPageContextEnabled` = 0 | Disable Discover context |
+
+> **Note:** A system reboot is required after applying for all changes to take effect. All changes are fully reversible.
 
 ### Telemetry & Diagnostics
 | Tweak | Risk | Description |

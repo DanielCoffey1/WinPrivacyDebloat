@@ -107,3 +107,4 @@ C:\Users\Daniel\Desktop\WinPrivacyDebloat\tests\WinPrivacyDebloat.Tests\obj\Rele
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\tests\WinPrivacyDebloat.Tests\obj\Release\net8.0-windows\WinPrivacyDebloat.Tests.genruntimeconfig.cache
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\tests\WinPrivacyDebloat.Tests\obj\Release\net8.0-windows\ref\WinPrivacyDebloat.Tests.dll
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\tests\WinPrivacyDebloat.Tests\bin\Release\net8.0-windows\tweaks.json
+C:\Users\Daniel\Desktop\winprivacydebloat\tests\WinPrivacyDebloat.Tests\obj\Release\net8.0-windows\WinPrivacyDebloat.Tests.sourcelink.json

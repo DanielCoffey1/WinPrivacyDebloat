@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "pj7j/20Y2Yc=",
+  "dgSpecHash": "BhVlC6QICRw=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\src\\WinPrivacyDebloat.App\\WinPrivacyDebloat.App.csproj",
+  "projectFilePath": "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\src\\WinPrivacyDebloat.App\\WinPrivacyDebloat.App.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Daniel\\.nuget\\packages\\communitytoolkit.mvvm\\8.2.2\\communitytoolkit.mvvm.8.2.2.nupkg.sha512",
     "C:\\Users\\Daniel\\.nuget\\packages\\microsoft.netcore.platforms\\5.0.0\\microsoft.netcore.platforms.5.0.0.nupkg.sha512",

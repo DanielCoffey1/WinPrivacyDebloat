@@ -5,15 +5,15 @@
     {
       "id": "copilot-disable",
       "name": "Disable Windows Copilot",
-      "description": "Disables Windows Copilot using the documented Group Policy setting. Copilot button will be removed from taskbar and the feature will be disabled.",
+      "description": "Completely disables and removes Windows Copilot from the system, taskbar, shell, and all integrated apps (Notepad, Paint, Photos, Edge). Prevents reinstallation via Windows Update.",
       "category": "Copilot",
       "risk": "Low",
       "isRecommended": true,
       "defaultEnabled": false,
       "minBuild": 22621,
       "documentationUrl": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
-      "notes": "Uses the official TurnOffWindowsCopilot Group Policy. Can be re-enabled at any time.",
-      "requiresReboot": false,
+      "notes": "Comprehensive Copilot removal from Windows and all apps including Notepad, Paint, Photos, and Edge. Can be re-enabled at any time.",
+      "requiresReboot": true,
       "applyActions": [
         {
           "type": "Registry",
@@ -30,6 +30,94 @@
           "value": "1",
           "valueType": "DWord",
           "actionDescription": "Set user-level TurnOffWindowsCopilot policy to 1 (disabled)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "valueName": "ShowCopilotButton",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Hide Copilot button from taskbar"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Copilot\\BingChat",
+          "valueName": "IsUserEligible",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot shell integration and eligibility"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "valueName": "AllowCopilot",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot via WindowsAI policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableCloudOptimizedContent",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable cloud-optimized content to prevent Copilot reinstallation"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Paint",
+          "valueName": "DisableCocreator",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot Cocreator in Paint"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Notepad",
+          "valueName": "DisableCopilot",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot in Notepad"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Notepad",
+          "valueName": "EnableCopilot",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot in Notepad (user setting)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Photos",
+          "valueName": "DisableAIFeatures",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable AI/Copilot features in Photos"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "HubsSidebarEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot sidebar in Edge"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "CopilotCDPPageContext",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot page context access in Edge"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "DiscoverPageContextEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot Discover page context in Edge"
         }
       ],
       "undoActions": [
@@ -46,6 +134,84 @@
           "valueName": "TurnOffWindowsCopilot",
           "delete": true,
           "actionDescription": "Remove user-level TurnOffWindowsCopilot policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "valueName": "ShowCopilotButton",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Show Copilot button on taskbar"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Copilot\\BingChat",
+          "valueName": "IsUserEligible",
+          "delete": true,
+          "actionDescription": "Remove Copilot shell integration setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "valueName": "AllowCopilot",
+          "delete": true,
+          "actionDescription": "Remove Copilot WindowsAI policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableCloudOptimizedContent",
+          "delete": true,
+          "actionDescription": "Remove cloud-optimized content policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Paint",
+          "valueName": "DisableCocreator",
+          "delete": true,
+          "actionDescription": "Remove Paint Cocreator policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Notepad",
+          "valueName": "DisableCopilot",
+          "delete": true,
+          "actionDescription": "Remove Notepad Copilot policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Notepad",
+          "valueName": "EnableCopilot",
+          "delete": true,
+          "actionDescription": "Remove Notepad Copilot user setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Photos",
+          "valueName": "DisableAIFeatures",
+          "delete": true,
+          "actionDescription": "Remove Photos AI features policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "HubsSidebarEnabled",
+          "delete": true,
+          "actionDescription": "Remove Edge sidebar policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "CopilotCDPPageContext",
+          "delete": true,
+          "actionDescription": "Remove Edge Copilot page context policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "DiscoverPageContextEnabled",
+          "delete": true,
+          "actionDescription": "Remove Edge Discover page context policy"
         }
       ]
     },

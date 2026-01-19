@@ -26,3 +26,4 @@ C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.App\obj\Release\
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.App\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.pdb
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.App\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.App.genruntimeconfig.cache
 C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.App\obj\Release\net8.0-windows\win-x64\ref\WinPrivacyDebloat.dll
+C:\Users\Daniel\Desktop\winprivacydebloat\src\WinPrivacyDebloat.App\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.App.sourcelink.json

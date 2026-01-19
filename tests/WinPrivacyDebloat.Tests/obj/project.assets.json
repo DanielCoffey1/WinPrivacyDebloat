@@ -1470,11 +1470,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\tests\\WinPrivacyDebloat.Tests\\WinPrivacyDebloat.Tests.csproj",
+      "projectUniqueName": "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\tests\\WinPrivacyDebloat.Tests\\WinPrivacyDebloat.Tests.csproj",
       "projectName": "WinPrivacyDebloat.Tests",
-      "projectPath": "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\tests\\WinPrivacyDebloat.Tests\\WinPrivacyDebloat.Tests.csproj",
+      "projectPath": "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\tests\\WinPrivacyDebloat.Tests\\WinPrivacyDebloat.Tests.csproj",
       "packagesPath": "C:\\Users\\Daniel\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\tests\\WinPrivacyDebloat.Tests\\obj\\",
+      "outputPath": "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\tests\\WinPrivacyDebloat.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Daniel\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1489,8 +1489,8 @@
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\src\\WinPrivacyDebloat.Core\\WinPrivacyDebloat.Core.csproj": {
-              "projectPath": "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\src\\WinPrivacyDebloat.Core\\WinPrivacyDebloat.Core.csproj"
+            "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\src\\WinPrivacyDebloat.Core\\WinPrivacyDebloat.Core.csproj": {
+              "projectPath": "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\src\\WinPrivacyDebloat.Core\\WinPrivacyDebloat.Core.csproj"
             }
           }
         }

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "N4ue0LQUdgw=",
+  "dgSpecHash": "17wGLmLuMW0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Daniel\\Desktop\\WinPrivacyDebloat\\tests\\WinPrivacyDebloat.Tests\\WinPrivacyDebloat.Tests.csproj",
+  "projectFilePath": "C:\\Users\\Daniel\\Desktop\\winprivacydebloat\\tests\\WinPrivacyDebloat.Tests\\WinPrivacyDebloat.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Daniel\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
     "C:\\Users\\Daniel\\.nuget\\packages\\microsoft.codecoverage\\17.9.0\\microsoft.codecoverage.17.9.0.nupkg.sha512",
