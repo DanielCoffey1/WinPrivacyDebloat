@@ -1,0 +1,12 @@
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\bin\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.deps.json
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\bin\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.dll
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\bin\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.pdb
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.csproj.AssemblyReference.cache
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.AssemblyInfoInputs.cache
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.AssemblyInfo.cs
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.csproj.CoreCompileInputs.cache
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.dll
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\refint\WinPrivacyDebloat.Core.dll
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\WinPrivacyDebloat.Core.pdb
+C:\Users\Daniel\Desktop\WinPrivacyDebloat\src\WinPrivacyDebloat.Core\obj\Release\net8.0-windows\win-x64\ref\WinPrivacyDebloat.Core.dll

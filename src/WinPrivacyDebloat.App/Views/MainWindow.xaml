@@ -1,0 +1,495 @@
+<Window x:Class="WinPrivacyDebloat.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:WinPrivacyDebloat.App.ViewModels"
+        xmlns:conv="clr-namespace:WinPrivacyDebloat.App.Converters"
+        Title="Windows Privacy &amp; Debloat Tool"
+        Height="800" Width="1200"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource SurfaceBrush}">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <conv:RiskLevelToColorConverter x:Key="RiskToColor"/>
+        <conv:StatusToColorConverter x:Key="StatusToColor"/>
+        <conv:NullToVisibilityConverter x:Key="NullToVis"/>
+        <conv:CategoryToStringConverter x:Key="CatToString"/>
+        <conv:InverseBoolConverter x:Key="InverseBool"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource BackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Windows Privacy &amp; Debloat Tool"
+                               FontSize="24" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0">
+                        <Run Text="System: "/>
+                        <Run Text="{Binding SystemInfo_Display.DisplayName, Mode=OneWay, FallbackValue='Loading...'}"/>
+                        <Run Text=" | Build "/>
+                        <Run Text="{Binding SystemInfo_Display.BuildNumber, Mode=OneWay}"/>
+                        <Run Text=" | "/>
+                        <Run Text="{Binding SystemInfo_Display.Architecture, Mode=OneWay}"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Logs" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding OpenLogFolderCommand}" Margin="0,0,8,0"/>
+                    <Button Content="Backups" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding OpenBackupFolderCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Sidebar - Filters & Actions -->
+            <Border Grid.Column="0" Background="{StaticResource BackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16">
+                        <!-- Search -->
+                        <TextBlock Text="Search" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,16"/>
+
+                        <!-- Category Filter -->
+                        <TextBlock Text="Category" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <ComboBox ItemsSource="{Binding Categories}"
+                                  SelectedItem="{Binding SelectedCategory}"
+                                  Margin="0,0,0,16" Padding="12,10">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource CatToString}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Content="Clear Filter" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ApplyFilterCommand}"
+                                CommandParameter=""
+                                Margin="0,0,0,24"/>
+
+                        <!-- Quick Actions -->
+                        <TextBlock Text="Quick Actions" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <Button Content="Select Recommended" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding SelectRecommendedCommand}" Margin="0,0,0,8"/>
+                        <Button Content="Select All (Low/Medium Risk)" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding SelectAllCommand}" Margin="0,0,0,8"/>
+                        <Button Content="Clear Selection" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding SelectNoneCommand}" Margin="0,0,0,24"/>
+
+                        <!-- Options -->
+                        <TextBlock Text="Options" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <CheckBox Content="Dry Run Mode (Preview Only)"
+                                  IsChecked="{Binding IsDryRunMode}" Margin="0,0,0,8"/>
+                        <CheckBox Content="Create System Restore Point"
+                                  IsChecked="{Binding CreateRestorePoint}"
+                                  IsEnabled="{Binding IsDryRunMode, Converter={StaticResource InverseBool}}"/>
+
+                        <!-- Warning -->
+                        <Border Background="#FFF4E4" BorderBrush="#FFB900"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="12" Margin="0,24,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Important" FontWeight="SemiBold"
+                                           Foreground="#996600"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#664400" Margin="0,4,0,0"
+                                           FontSize="12">
+                                    This tool makes system-level changes. Always create a backup
+                                    before applying changes. Review each setting carefully.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Center - Tweak List -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Stats Bar -->
+                <Border Grid.Row="0" Background="{StaticResource BackgroundBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                        Padding="16,12">
+                    <Grid>
+                        <TextBlock VerticalAlignment="Center">
+                            <Run Text="{Binding FilteredTweaks.Count, Mode=OneWay}"/>
+                            <Run Text=" tweaks shown | "/>
+                            <Run Text="{Binding SelectedCount, Mode=OneWay}"/>
+                            <Run Text=" selected"/>
+                        </TextBlock>
+                        <Button Content="Apply Selected" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding ShowConfirmationCommand}"
+                                IsEnabled="{Binding CanApply}"
+                                HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <!-- Tweak List -->
+                <ListBox Grid.Row="1" ItemsSource="{Binding FilteredTweaks}"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         VirtualizingPanel.ScrollUnit="Pixel">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="16,8,16,0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <ContentPresenter/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Checkbox -->
+                                    <CheckBox Grid.Column="0"
+                                              IsChecked="{Binding IsSelected}"
+                                              IsEnabled="{Binding IsSupported}"
+                                              VerticalAlignment="Top" Margin="0,4,16,0"/>
+
+                                    <!-- Content -->
+                                    <StackPanel Grid.Column="1">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                       FontSize="15" VerticalAlignment="Center"/>
+                                            <Border Background="{Binding Risk, Converter={StaticResource RiskToColor}}"
+                                                    CornerRadius="3" Padding="8,2" Margin="8,0,0,0"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding RiskDisplay}"
+                                                           Foreground="White" FontSize="11"/>
+                                            </Border>
+                                            <TextBlock Text="RECOMMENDED" Foreground="{StaticResource PrimaryBrush}"
+                                                       FontSize="11" FontWeight="Bold" Margin="8,0,0,0"
+                                                       VerticalAlignment="Center"
+                                                       Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVis}}"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   Margin="0,0,0,8"/>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding CategoryDisplay}"
+                                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                            <TextBlock Text=" | Requires reboot" FontSize="12"
+                                                       Foreground="{StaticResource WarningBrush}"
+                                                       Visibility="{Binding RequiresReboot, Converter={StaticResource BoolToVis}}"/>
+                                        </StackPanel>
+
+                                        <!-- Notes -->
+                                        <TextBlock Text="{Binding Notes}"
+                                                   FontStyle="Italic" FontSize="12"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap" Margin="0,8,0,0"
+                                                   Visibility="{Binding Notes, Converter={StaticResource NullToVis}}"/>
+
+                                        <!-- Not Supported Warning -->
+                                        <Border Background="#FFEBEE" CornerRadius="4"
+                                                Padding="8" Margin="0,8,0,0"
+                                                Visibility="{Binding IsSupported, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                                            <TextBlock Text="{Binding NotSupportedReason}"
+                                                       Foreground="{StaticResource ErrorBrush}" FontSize="12"/>
+                                        </Border>
+
+                                        <!-- Status Badge -->
+                                        <Border Background="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                                CornerRadius="4" Padding="8,4" Margin="0,8,0,0"
+                                                HorizontalAlignment="Left"
+                                                Visibility="{Binding Status, Converter={StaticResource NullToVis}}">
+                                            <TextBlock Text="{Binding StatusDisplay}" Foreground="White" FontSize="12"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Documentation Link -->
+                                    <Button Grid.Column="2" Content="Docs"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Command="{Binding DataContext.OpenDocumentationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding DocumentationUrl}"
+                                            Visibility="{Binding DocumentationUrl, Converter={StaticResource NullToVis}}"
+                                            VerticalAlignment="Top" Padding="12,6" FontSize="12"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Loading Overlay -->
+                <Border Grid.Row="0" Grid.RowSpan="2"
+                        Background="#80FFFFFF"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <ProgressBar Width="300" Height="8" IsIndeterminate="True" Margin="0,0,0,16"
+                                     Visibility="{Binding Progress, Converter={StaticResource NullToVis}, ConverterParameter=Invert}"/>
+                        <ProgressBar Width="300" Height="8" Value="{Binding Progress}" Maximum="100" Margin="0,0,0,16"
+                                     Visibility="{Binding Progress, Converter={StaticResource NullToVis}}"/>
+                        <TextBlock Text="{Binding ProgressText}" HorizontalAlignment="Center"
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Right Sidebar - Backups & Info -->
+            <Border Grid.Column="2" Background="{StaticResource BackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16">
+                        <TextBlock Text="Backups &amp; Restore" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Available Backups" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                        <ItemsControl ItemsSource="{Binding Backups}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat='yyyy-MM-dd HH:mm'}"
+                                                       FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Description}"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       TextWrapping="Wrap" Margin="0,4,0,0" FontSize="12"/>
+                                            <TextBlock Margin="0,4,0,0" FontSize="12">
+                                                <Run Text="{Binding AppliedTweakIds.Count, Mode=OneWay}"/>
+                                                <Run Text=" tweaks"/>
+                                            </TextBlock>
+                                            <TextBlock Text="(Restored)" Foreground="{StaticResource SuccessBrush}"
+                                                       Visibility="{Binding HasBeenRestored, Converter={StaticResource BoolToVis}}"
+                                                       FontSize="12" Margin="0,4,0,0"/>
+                                            <Button Content="Restore" Style="{StaticResource SecondaryButton}"
+                                                    Command="{Binding DataContext.RestoreFromBackupCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"
+                                                    Margin="0,8,0,0" Padding="8,6" FontSize="12"
+                                                    IsEnabled="{Binding HasBeenRestored, Converter={StaticResource InverseBool}}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="No backups yet"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Visibility="{Binding Backups.Count, Converter={StaticResource NullToVis}, ConverterParameter=Invert}"
+                                   Margin="0,0,0,24"/>
+
+                        <!-- About -->
+                        <TextBlock Text="About This Tool" FontWeight="SemiBold" Margin="0,24,0,8"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12">
+                            This tool helps you manage Windows 11 privacy settings using
+                            documented Microsoft policies and registry settings.
+
+                            All changes are reversible through the backup/restore system.
+
+                            For more information about each setting, click the "Docs" button
+                            to view Microsoft's official documentation.
+                        </TextBlock>
+
+                        <!-- Safety Info -->
+                        <Border Background="#E8F5E9" BorderBrush="#4CAF50"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="12" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Safety Features" FontWeight="SemiBold"
+                                           Foreground="#2E7D32"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#1B5E20" Margin="0,4,0,0"
+                                           FontSize="12">
+                                    - Automatic backup before changes
+                                    - System Restore Point creation
+                                    - Full registry key export
+                                    - One-click restore
+                                    - Detailed logging
+                                    - Dry run mode
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Footer / Status Bar -->
+        <Border Grid.Row="2" Background="{StaticResource BackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0"
+                Padding="24,12">
+            <Grid>
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Confirmation Dialog Overlay -->
+        <Border Grid.RowSpan="3" Background="#80000000"
+                Visibility="{Binding ShowConfirmationPanel, Converter={StaticResource BoolToVis}}">
+            <Border Background="{StaticResource BackgroundBrush}"
+                    CornerRadius="8" Width="500"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Confirm Changes" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="You are about to "/>
+                        <TextBlock Text="preview " FontWeight="Bold"
+                                   Visibility="{Binding IsDryRunMode, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock Text="apply " FontWeight="Bold"
+                                   Visibility="{Binding IsDryRunMode, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                        <TextBlock Text="{Binding SelectedCount, Mode=OneWay}" FontWeight="Bold"/>
+                        <TextBlock Text=" tweaks."/>
+                    </StackPanel>
+
+                    <Border Background="#FFF8E1" CornerRadius="4" Padding="12" Margin="0,0,0,16"
+                            Visibility="{Binding IsDryRunMode, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Foreground="#F57F17">Before proceeding:</TextBlock>
+                            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#F57F17" FontSize="12">
+                                - A backup will be created automatically
+                                - Review the selected tweaks carefully
+                                - Some changes may require a restart
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <CheckBox Content="I understand and want to proceed" x:Name="ConfirmCheck" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding CancelConfirmationCommand}" Margin="0,0,8,0"/>
+                        <Button Style="{StaticResource PrimaryButton}"
+                                Command="{Binding ApplySelectedCommand}"
+                                IsEnabled="{Binding IsChecked, ElementName=ConfirmCheck}">
+                            <Button.Content>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Preview Changes"
+                                               Visibility="{Binding DataContext.IsDryRunMode, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"/>
+                                    <TextBlock Text="Apply Changes"
+                                               Visibility="{Binding DataContext.IsDryRunMode, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                                </StackPanel>
+                            </Button.Content>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- Results Dialog Overlay -->
+        <Border Grid.RowSpan="3" Background="#80000000"
+                Visibility="{Binding ShowResultsPanel, Converter={StaticResource BoolToVis}}">
+            <Border Background="{StaticResource BackgroundBrush}"
+                    CornerRadius="8" Width="600" MaxHeight="500"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Padding="24">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Results" FontSize="20" FontWeight="SemiBold"/>
+                            <TextBlock Text=" (Dry Run)" FontSize="20" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryBrush}"
+                                       Visibility="{Binding LastResult.WasDryRun, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <TextBlock Text="{Binding LastResult.SuccessCount, FallbackValue=0}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text=" succeeded, " Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding LastResult.FailedCount, FallbackValue=0}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text=" failed, " Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding LastResult.SkippedCount, FallbackValue=0}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text=" skipped" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding LastResult.Results}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="0,0,0,1" Padding="8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding TweakName}" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding ErrorMessage}"
+                                                           Foreground="{StaticResource ErrorBrush}"
+                                                           FontSize="12"
+                                                           Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVis}}"/>
+                                            </StackPanel>
+                                            <Border Grid.Column="1"
+                                                    Background="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                                    CornerRadius="3" Padding="8,4" VerticalAlignment="Center">
+                                                <TextBlock Foreground="White" FontSize="11">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="Status">
+                                                            <Binding.Converter>
+                                                                <conv:CategoryToStringConverter/>
+                                                            </Binding.Converter>
+                                                        </Binding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                        <Button Content="Close" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding CloseResultsCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

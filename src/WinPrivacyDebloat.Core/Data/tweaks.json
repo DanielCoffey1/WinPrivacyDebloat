@@ -1,0 +1,788 @@
+{
+  "version": "1.0.0",
+  "description": "Windows 11 Privacy & Debloat Tweaks - Data-driven rules file",
+  "tweaks": [
+    {
+      "id": "copilot-disable",
+      "name": "Disable Windows Copilot",
+      "description": "Disables Windows Copilot using the documented Group Policy setting. Copilot button will be removed from taskbar and the feature will be disabled.",
+      "category": "Copilot",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 22621,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+      "notes": "Uses the official TurnOffWindowsCopilot Group Policy. Can be re-enabled at any time.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "valueName": "TurnOffWindowsCopilot",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Set TurnOffWindowsCopilot policy to 1 (disabled)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "valueName": "TurnOffWindowsCopilot",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Set user-level TurnOffWindowsCopilot policy to 1 (disabled)"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "valueName": "TurnOffWindowsCopilot",
+          "delete": true,
+          "actionDescription": "Remove TurnOffWindowsCopilot policy (re-enables Copilot)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "valueName": "TurnOffWindowsCopilot",
+          "delete": true,
+          "actionDescription": "Remove user-level TurnOffWindowsCopilot policy"
+        }
+      ]
+    },
+    {
+      "id": "telemetry-minimum",
+      "name": "Set Telemetry to Minimum (Security)",
+      "description": "Sets diagnostic data collection to the minimum 'Security' level (Enterprise/Education) or 'Required' level (Home/Pro). This is the lowest level allowed by Microsoft.",
+      "category": "Telemetry",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 19041,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/privacy/configure-windows-diagnostic-data-in-your-organization",
+      "notes": "Uses the documented AllowTelemetry policy. Value 0 = Security (Ent/Edu only), 1 = Required (Basic).",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "valueName": "AllowTelemetry",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Set AllowTelemetry to 1 (Required/Basic - minimum for Home/Pro)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "valueName": "AllowTelemetry",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Set system DataCollection AllowTelemetry to 1"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "valueName": "AllowTelemetry",
+          "delete": true,
+          "actionDescription": "Remove AllowTelemetry policy (restores default)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "valueName": "AllowTelemetry",
+          "delete": true,
+          "actionDescription": "Remove system AllowTelemetry setting"
+        }
+      ]
+    },
+    {
+      "id": "advertising-id-disable",
+      "name": "Disable Advertising ID",
+      "description": "Disables the per-user advertising identifier used for personalized ads across apps.",
+      "category": "Telemetry",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "notes": "Also available in Settings > Privacy > General.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "valueName": "Enabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable advertising ID for current user"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+          "valueName": "DisabledByGroupPolicy",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable advertising ID via Group Policy"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "valueName": "Enabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable advertising ID"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+          "valueName": "DisabledByGroupPolicy",
+          "delete": true,
+          "actionDescription": "Remove advertising ID policy"
+        }
+      ]
+    },
+    {
+      "id": "tailored-experiences-disable",
+      "name": "Disable Tailored Experiences",
+      "description": "Disables tailored experiences that use diagnostic data to provide personalized tips, ads, and recommendations.",
+      "category": "Telemetry",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 14393,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "valueName": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable tailored experiences for current user"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableTailoredExperiencesWithDiagnosticData",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable tailored experiences via policy"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "valueName": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable tailored experiences"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableTailoredExperiencesWithDiagnosticData",
+          "delete": true,
+          "actionDescription": "Remove tailored experiences policy"
+        }
+      ]
+    },
+    {
+      "id": "feedback-frequency-disable",
+      "name": "Disable Feedback Requests",
+      "description": "Disables Windows feedback requests and reduces diagnostic feedback frequency to never.",
+      "category": "Telemetry",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+          "valueName": "NumberOfSIUFInPeriod",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Set feedback frequency to 0 (never)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "valueName": "DoNotShowFeedbackNotifications",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable feedback notifications via policy"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+          "valueName": "NumberOfSIUFInPeriod",
+          "delete": true,
+          "actionDescription": "Remove feedback frequency setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "valueName": "DoNotShowFeedbackNotifications",
+          "delete": true,
+          "actionDescription": "Remove feedback notification policy"
+        }
+      ]
+    },
+    {
+      "id": "consumer-features-disable",
+      "name": "Disable Consumer Features",
+      "description": "Disables Microsoft consumer features including automatic app installations, suggestions in Start menu, and promotional content.",
+      "category": "ConsumerFeatures",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableWindowsConsumerFeatures",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Windows consumer features via policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "ContentDeliveryAllowed",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable content delivery"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable silent app installations"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableWindowsConsumerFeatures",
+          "delete": true,
+          "actionDescription": "Remove consumer features policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "ContentDeliveryAllowed",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable content delivery"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable silent app installations"
+        }
+      ]
+    },
+    {
+      "id": "start-suggestions-disable",
+      "name": "Disable Start Menu Suggestions",
+      "description": "Disables app suggestions and promotional content in the Start menu.",
+      "category": "ConsumerFeatures",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SystemPaneSuggestionsEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Start menu suggestions"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SubscribedContent-338388Enabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Start menu app suggestions"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SystemPaneSuggestionsEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable Start menu suggestions"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SubscribedContent-338388Enabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable Start menu app suggestions"
+        }
+      ]
+    },
+    {
+      "id": "tips-notifications-disable",
+      "name": "Disable Tips and Suggestions Notifications",
+      "description": "Disables Windows tips, tricks, and suggestions notifications.",
+      "category": "ConsumerFeatures",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SoftLandingEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable tips notifications"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SubscribedContent-338389Enabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable suggestions notifications"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+          "valueName": "ScoobeSystemSettingEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable finish setup notifications"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SoftLandingEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable tips notifications"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SubscribedContent-338389Enabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable suggestions notifications"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+          "valueName": "ScoobeSystemSettingEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable finish setup notifications"
+        }
+      ]
+    },
+    {
+      "id": "onedrive-setup-disable",
+      "name": "Disable OneDrive Setup Prompts",
+      "description": "Disables OneDrive sign-in and setup prompts for new users. OneDrive can still be used if installed.",
+      "category": "CloudFeatures",
+      "risk": "Low",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "notes": "This does not uninstall OneDrive, only prevents setup prompts.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+          "valueName": "DisableFileSyncNGSC",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable OneDrive file sync prompts"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+          "valueName": "DisableFileSyncNGSC",
+          "delete": true,
+          "actionDescription": "Remove OneDrive sync policy"
+        }
+      ]
+    },
+    {
+      "id": "cloud-search-disable",
+      "name": "Disable Cloud Search in Start/Search",
+      "description": "Disables web/cloud search results in Start menu and Windows Search, showing only local results.",
+      "category": "CloudFeatures",
+      "risk": "Low",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 19041,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "valueName": "BingSearchEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Bing search in Start menu"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "valueName": "DisableSearchBoxSuggestions",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable search box suggestions"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "valueName": "BingSearchEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable Bing search"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "valueName": "DisableSearchBoxSuggestions",
+          "delete": true,
+          "actionDescription": "Remove search suggestions policy"
+        }
+      ]
+    },
+    {
+      "id": "activity-history-disable",
+      "name": "Disable Activity History",
+      "description": "Disables Windows activity history collection and cloud sync. Prevents timeline and activity history features.",
+      "category": "Telemetry",
+      "risk": "Medium",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 17134,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "notes": "This disables the Timeline feature completely.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "valueName": "EnableActivityFeed",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable activity feed"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "valueName": "PublishUserActivities",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable publishing user activities"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "valueName": "UploadUserActivities",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable uploading user activities"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "valueName": "EnableActivityFeed",
+          "delete": true,
+          "actionDescription": "Remove activity feed policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "valueName": "PublishUserActivities",
+          "delete": true,
+          "actionDescription": "Remove publish activities policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "valueName": "UploadUserActivities",
+          "delete": true,
+          "actionDescription": "Remove upload activities policy"
+        }
+      ]
+    },
+    {
+      "id": "location-tracking-disable",
+      "name": "Disable Location Tracking",
+      "description": "Disables Windows location services. Note: This affects apps that rely on location.",
+      "category": "Telemetry",
+      "risk": "Medium",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "notes": "Weather, Maps, and other location-aware apps will not work correctly.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+          "valueName": "DisableLocation",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable location services via policy"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+          "valueName": "DisableLocation",
+          "delete": true,
+          "actionDescription": "Remove location policy (restores default)"
+        }
+      ]
+    },
+    {
+      "id": "widgets-disable",
+      "name": "Disable Widgets",
+      "description": "Disables the Widgets panel (news and interests) in Windows 11.",
+      "category": "ConsumerFeatures",
+      "risk": "Low",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 22000,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "valueName": "AllowNewsAndInterests",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Widgets via policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "valueName": "TaskbarDa",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Hide Widgets button from taskbar"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "valueName": "AllowNewsAndInterests",
+          "delete": true,
+          "actionDescription": "Remove Widgets policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "valueName": "TaskbarDa",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Show Widgets button on taskbar"
+        }
+      ]
+    },
+    {
+      "id": "recall-disable",
+      "name": "Disable Windows Recall",
+      "description": "Disables Windows Recall (Copilot+ feature) that takes snapshots of your screen. Only applies to Copilot+ PCs.",
+      "category": "Copilot",
+      "risk": "Low",
+      "isRecommended": true,
+      "defaultEnabled": false,
+      "minBuild": 26100,
+      "documentationUrl": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+      "notes": "Recall is opt-in and only available on Copilot+ PCs with NPU.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "valueName": "DisableAIDataAnalysis",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Recall/AI data analysis via policy"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "valueName": "DisableAIDataAnalysis",
+          "delete": true,
+          "actionDescription": "Remove Recall policy"
+        }
+      ]
+    },
+    {
+      "id": "lock-screen-spotlight-disable",
+      "name": "Disable Lock Screen Spotlight",
+      "description": "Disables Windows Spotlight images and tips on the lock screen.",
+      "category": "ConsumerFeatures",
+      "risk": "Low",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "RotatingLockScreenEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable rotating lock screen"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "RotatingLockScreenOverlayEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable lock screen overlay (tips)"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "RotatingLockScreenEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable rotating lock screen"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "RotatingLockScreenOverlayEnabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable lock screen overlay"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic-data-viewer-enable",
+      "name": "Enable Diagnostic Data Viewer",
+      "description": "Enables the Diagnostic Data Viewer so you can see what data Windows is collecting.",
+      "category": "Telemetry",
+      "risk": "Low",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 17134,
+      "notes": "This is informational only - helps you see what data is being collected.",
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\EventTranscriptKey",
+          "valueName": "EnableEventTranscript",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Enable diagnostic data viewer"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\EventTranscriptKey",
+          "valueName": "EnableEventTranscript",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable diagnostic data viewer"
+        }
+      ]
+    },
+    {
+      "id": "typing-insights-disable",
+      "name": "Disable Typing Insights and Personalization",
+      "description": "Disables typing data collection used for personalizing typing predictions.",
+      "category": "Telemetry",
+      "risk": "Low",
+      "isRecommended": false,
+      "defaultEnabled": false,
+      "minBuild": 10240,
+      "requiresReboot": false,
+      "applyActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Input\\TIPC",
+          "valueName": "Enabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable typing personalization"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "valueName": "AcceptedPrivacyPolicy",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable ink and typing privacy policy"
+        }
+      ],
+      "undoActions": [
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Input\\TIPC",
+          "valueName": "Enabled",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Re-enable typing personalization"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "valueName": "AcceptedPrivacyPolicy",
+          "delete": true,
+          "actionDescription": "Remove ink and typing privacy setting"
+        }
+      ]
+    }
+  ]
+}
