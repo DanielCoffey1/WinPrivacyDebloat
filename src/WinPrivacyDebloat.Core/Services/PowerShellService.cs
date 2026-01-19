@@ -212,8 +212,20 @@ public class PowerShellService
             return result;
         }
 
-        // Use Remove-AppxPackage cmdlet
-        var script = $"Remove-AppxPackage -Package '{packageFullName.Replace("'", "''")}'";
+        // Use Get-AppxPackage to find by name pattern, then pipe to Remove-AppxPackage
+        // This handles both full package names and package name patterns (e.g., "Microsoft.Copilot")
+        // Also remove the provisioned package to prevent reinstallation for new users
+        var escapedName = packageFullName.Replace("'", "''");
+        var script = $@"
+$ErrorActionPreference = 'SilentlyContinue'
+# Remove for current user
+Get-AppxPackage -Name '*{escapedName}*' | Remove-AppxPackage
+# Remove for all users
+Get-AppxPackage -Name '*{escapedName}*' -AllUsers | Remove-AppxPackage -AllUsers
+# Remove provisioned package to prevent reinstallation
+Get-AppxProvisionedPackage -Online | Where-Object {{ $_.PackageName -like '*{escapedName}*' }} | ForEach-Object {{ Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName }}
+Write-Output 'Completed'
+";
         return await ExecuteScriptAsync(script, $"Remove {displayName}", dryRun, cancellationToken);
     }
 

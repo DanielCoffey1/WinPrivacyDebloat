@@ -16,6 +16,21 @@
       "requiresReboot": true,
       "applyActions": [
         {
+          "type": "AppRemoval",
+          "target": "Microsoft.Windows.Ai.Copilot.Provider",
+          "actionDescription": "Remove Windows Copilot provider package"
+        },
+        {
+          "type": "AppRemoval",
+          "target": "Microsoft.Copilot",
+          "actionDescription": "Remove Microsoft Copilot app"
+        },
+        {
+          "type": "AppRemoval",
+          "target": "Microsoft.Windows.Ai",
+          "actionDescription": "Remove Windows AI components"
+        },
+        {
           "type": "Registry",
           "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
           "valueName": "TurnOffWindowsCopilot",
@@ -57,6 +72,14 @@
         },
         {
           "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "valueName": "DisableAIDataAnalysis",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Windows AI data analysis"
+        },
+        {
+          "type": "Registry",
           "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
           "valueName": "DisableCloudOptimizedContent",
           "value": "1",
@@ -69,7 +92,23 @@
           "valueName": "DisableCocreator",
           "value": "1",
           "valueType": "DWord",
-          "actionDescription": "Disable Copilot Cocreator in Paint"
+          "actionDescription": "Disable Copilot Cocreator in Paint (policy)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Paint",
+          "valueName": "CocreatorEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot Cocreator in Paint (user setting)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Paint",
+          "valueName": "AIEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable AI features in Paint"
         },
         {
           "type": "Registry",
@@ -77,7 +116,7 @@
           "valueName": "DisableCopilot",
           "value": "1",
           "valueType": "DWord",
-          "actionDescription": "Disable Copilot in Notepad"
+          "actionDescription": "Disable Copilot in Notepad (policy)"
         },
         {
           "type": "Registry",
@@ -89,11 +128,43 @@
         },
         {
           "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Notepad",
+          "valueName": "Cowriter",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Cowriter/Rewrite feature in Notepad"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Notepad",
+          "valueName": "DisableCowriter",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Cowriter in Notepad (policy)"
+        },
+        {
+          "type": "Registry",
           "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Photos",
           "valueName": "DisableAIFeatures",
           "value": "1",
           "valueType": "DWord",
-          "actionDescription": "Disable AI/Copilot features in Photos"
+          "actionDescription": "Disable AI/Copilot features in Photos (policy)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\Photos",
+          "valueName": "AIEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable AI features in Photos (user setting)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\Photos",
+          "valueName": "GenerativeAIEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable generative AI in Photos"
         },
         {
           "type": "Registry",
@@ -118,6 +189,54 @@
           "value": "0",
           "valueType": "DWord",
           "actionDescription": "Disable Copilot Discover page context in Edge"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "DefaultBrowserSettingsCampaignEnabled",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Edge Copilot campaigns"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "CopilotPageContext",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot page context in Edge"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "ShowMicrosoftRewards",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Microsoft Rewards in Edge (linked to Copilot)"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "valueName": "Start_IrisRecommendations",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot recommendations in Start menu"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Experience",
+          "valueName": "AllowCopilot",
+          "value": "0",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot via MDM policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "valueName": "NoCopilot",
+          "value": "1",
+          "valueType": "DWord",
+          "actionDescription": "Disable Copilot via Explorer policy"
         }
       ],
       "undoActions": [
@@ -159,6 +278,13 @@
         },
         {
           "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "valueName": "DisableAIDataAnalysis",
+          "delete": true,
+          "actionDescription": "Remove Windows AI data analysis policy"
+        },
+        {
+          "type": "Registry",
           "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
           "valueName": "DisableCloudOptimizedContent",
           "delete": true,
@@ -170,6 +296,20 @@
           "valueName": "DisableCocreator",
           "delete": true,
           "actionDescription": "Remove Paint Cocreator policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Paint",
+          "valueName": "CocreatorEnabled",
+          "delete": true,
+          "actionDescription": "Remove Paint Cocreator user setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Paint",
+          "valueName": "AIEnabled",
+          "delete": true,
+          "actionDescription": "Remove Paint AI user setting"
         },
         {
           "type": "Registry",
@@ -187,10 +327,38 @@
         },
         {
           "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Notepad",
+          "valueName": "Cowriter",
+          "delete": true,
+          "actionDescription": "Remove Notepad Cowriter user setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Notepad",
+          "valueName": "DisableCowriter",
+          "delete": true,
+          "actionDescription": "Remove Notepad Cowriter policy"
+        },
+        {
+          "type": "Registry",
           "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Photos",
           "valueName": "DisableAIFeatures",
           "delete": true,
           "actionDescription": "Remove Photos AI features policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\Photos",
+          "valueName": "AIEnabled",
+          "delete": true,
+          "actionDescription": "Remove Photos AI user setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\Photos",
+          "valueName": "GenerativeAIEnabled",
+          "delete": true,
+          "actionDescription": "Remove Photos generative AI user setting"
         },
         {
           "type": "Registry",
@@ -212,6 +380,48 @@
           "valueName": "DiscoverPageContextEnabled",
           "delete": true,
           "actionDescription": "Remove Edge Discover page context policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "DefaultBrowserSettingsCampaignEnabled",
+          "delete": true,
+          "actionDescription": "Remove Edge campaign policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "CopilotPageContext",
+          "delete": true,
+          "actionDescription": "Remove Edge Copilot page context policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "valueName": "ShowMicrosoftRewards",
+          "delete": true,
+          "actionDescription": "Remove Edge Microsoft Rewards policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "valueName": "Start_IrisRecommendations",
+          "delete": true,
+          "actionDescription": "Remove Start menu recommendations setting"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Experience",
+          "valueName": "AllowCopilot",
+          "delete": true,
+          "actionDescription": "Remove MDM Copilot policy"
+        },
+        {
+          "type": "Registry",
+          "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "valueName": "NoCopilot",
+          "delete": true,
+          "actionDescription": "Remove Explorer Copilot policy"
         }
       ]
     },

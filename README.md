@@ -89,28 +89,62 @@ dotnet test
 
 #### Comprehensive Copilot Removal Details
 
-The **Disable Windows Copilot** tweak applies 13 registry modifications to completely remove Copilot:
+The **Disable Windows Copilot** tweak performs complete removal of Copilot through package uninstallation and 25+ registry modifications:
 
-**System-Level:**
+**Package Removal:**
+| Package | Purpose |
+|---------|---------|
+| `Microsoft.Windows.Ai.Copilot.Provider` | Remove Windows Copilot provider |
+| `Microsoft.Copilot` | Remove Microsoft Copilot app |
+| `Microsoft.Windows.Ai` | Remove Windows AI components |
+
+> Packages are removed for current user, all users, and from provisioned packages to prevent reinstallation.
+
+**System-Level Policies:**
 | Registry Path | Value | Purpose |
 |---------------|-------|---------|
-| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot\TurnOffWindowsCopilot` | 1 | Group Policy to disable Copilot |
-| `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot\TurnOffWindowsCopilot` | 1 | User-level policy to disable Copilot |
-| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton` | 0 | Hide Copilot button from taskbar |
-| `HKCU\Software\Microsoft\Windows\Shell\Copilot\BingChat\IsUserEligible` | 0 | Disable shell integration |
-| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI\AllowCopilot` | 0 | WindowsAI policy block |
-| `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent\DisableCloudOptimizedContent` | 1 | Prevent reinstallation via Windows Update |
+| `HKLM\...\WindowsCopilot\TurnOffWindowsCopilot` | 1 | Group Policy to disable Copilot |
+| `HKCU\...\WindowsCopilot\TurnOffWindowsCopilot` | 1 | User-level policy to disable Copilot |
+| `HKCU\...\Explorer\Advanced\ShowCopilotButton` | 0 | Hide Copilot button from taskbar |
+| `HKCU\...\Shell\Copilot\BingChat\IsUserEligible` | 0 | Disable shell integration |
+| `HKLM\...\WindowsAI\AllowCopilot` | 0 | WindowsAI policy block |
+| `HKLM\...\WindowsAI\DisableAIDataAnalysis` | 1 | Disable AI data analysis |
+| `HKLM\...\CloudContent\DisableCloudOptimizedContent` | 1 | Prevent reinstallation via Windows Update |
+| `HKCU\...\Explorer\Advanced\Start_IrisRecommendations` | 0 | Disable Copilot in Start menu |
+| `HKLM\...\PolicyManager\...\Experience\AllowCopilot` | 0 | MDM policy block |
+| `HKLM\...\Policies\Explorer\NoCopilot` | 1 | Explorer policy block |
 
-**App-Specific:**
-| App | Registry Path | Purpose |
-|-----|---------------|---------|
-| **Paint** | `HKLM\SOFTWARE\Policies\Microsoft\Paint\DisableCocreator` = 1 | Disable Cocreator AI feature |
-| **Notepad** | `HKLM\SOFTWARE\Policies\Microsoft\Notepad\DisableCopilot` = 1 | Disable Copilot via policy |
-| **Notepad** | `HKCU\Software\Microsoft\Notepad\EnableCopilot` = 0 | Disable Copilot user setting |
-| **Photos** | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Photos\DisableAIFeatures` = 1 | Disable AI/Copilot features |
-| **Edge** | `HKLM\SOFTWARE\Policies\Microsoft\Edge\HubsSidebarEnabled` = 0 | Disable Copilot sidebar |
-| **Edge** | `HKLM\SOFTWARE\Policies\Microsoft\Edge\CopilotCDPPageContext` = 0 | Block page content access |
-| **Edge** | `HKLM\SOFTWARE\Policies\Microsoft\Edge\DiscoverPageContextEnabled` = 0 | Disable Discover context |
+**Paint (Cocreator):**
+| Registry Path | Value | Purpose |
+|---------------|-------|---------|
+| `HKLM\SOFTWARE\Policies\Microsoft\Paint\DisableCocreator` | 1 | Disable Cocreator via policy |
+| `HKCU\Software\Microsoft\Paint\CocreatorEnabled` | 0 | Disable Cocreator user setting |
+| `HKCU\Software\Microsoft\Paint\AIEnabled` | 0 | Disable all AI features |
+
+**Notepad (Copilot/Cowriter):**
+| Registry Path | Value | Purpose |
+|---------------|-------|---------|
+| `HKLM\SOFTWARE\Policies\Microsoft\Notepad\DisableCopilot` | 1 | Disable Copilot via policy |
+| `HKCU\Software\Microsoft\Notepad\EnableCopilot` | 0 | Disable Copilot user setting |
+| `HKCU\Software\Microsoft\Notepad\Cowriter` | 0 | Disable Cowriter/Rewrite feature |
+| `HKLM\SOFTWARE\Policies\Microsoft\Notepad\DisableCowriter` | 1 | Disable Cowriter via policy |
+
+**Photos:**
+| Registry Path | Value | Purpose |
+|---------------|-------|---------|
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Photos\DisableAIFeatures` | 1 | Disable AI via policy |
+| `HKCU\Software\Microsoft\Windows\Photos\AIEnabled` | 0 | Disable AI user setting |
+| `HKCU\Software\Microsoft\Windows\Photos\GenerativeAIEnabled` | 0 | Disable generative AI |
+
+**Microsoft Edge:**
+| Registry Path | Value | Purpose |
+|---------------|-------|---------|
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\HubsSidebarEnabled` | 0 | Disable Copilot sidebar |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\CopilotCDPPageContext` | 0 | Block page content access |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\CopilotPageContext` | 0 | Disable page context |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\DiscoverPageContextEnabled` | 0 | Disable Discover context |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\DefaultBrowserSettingsCampaignEnabled` | 0 | Disable Copilot campaigns |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\ShowMicrosoftRewards` | 0 | Disable Rewards (Copilot-linked) |
 
 > **Note:** A system reboot is required after applying for all changes to take effect. All changes are fully reversible.
 

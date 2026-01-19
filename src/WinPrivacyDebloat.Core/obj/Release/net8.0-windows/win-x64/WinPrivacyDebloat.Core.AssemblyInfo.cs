@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WinPrivacyDebloat.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f55455ce4eba84a9fd63da7867c23f8ac3fa1d4a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a9c1ebdc9a0be4a61c5d2398cb2754911d9abe1")]
 [assembly: System.Reflection.AssemblyProductAttribute("WinPrivacyDebloat.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WinPrivacyDebloat.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
